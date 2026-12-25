@@ -499,7 +499,7 @@
         <path d="M12 2L22 21H2L12 2Z" fill="url(#logoGrad)"/>
         <path d="M12 9L16.5 17.5H7.5L12 9Z" fill="#0A0D14"/>
       </svg>
-      <h1>HOME <span class="ver" style="font-size:12px; font-weight:600; color:var(--text-faint); font-family:ui-monospace,'SF Mono',Consolas,monospace; letter-spacing:.5px; vertical-align:middle; margin-left:2px;">v2.24.0</span></h1>
+      <h1>HOME <span class="ver" style="font-size:12px; font-weight:600; color:var(--text-faint); font-family:ui-monospace,'SF Mono',Consolas,monospace; letter-spacing:.5px; vertical-align:middle; margin-left:2px;">v2.25.0</span></h1>
       <span class="sim-badge" style="font-size:10px; font-weight:700; letter-spacing:1.5px; color:var(--text-faint); border:1px solid var(--line); border-radius:5px; padding:4px 8px; text-transform:uppercase; margin-left:4px;">
         Solar &amp; Calendar Simulated
       </span>
@@ -1563,11 +1563,13 @@ function dateKey(d){
 
 function parseLunchText(text){
   const menu = {};
-  const year = new Date().getFullYear(); // text has no year — assume current year
+  const now = new Date();
   text.split(/\r?\n/).forEach(line=>{
     const m = line.match(/^\s*\S+\s+(\d{1,2})\/(\d{1,2})\s*-\s*(.+?)\s*$/);
     if(!m) return;
     const month = parseInt(m[1],10), day = parseInt(m[2],10);
+    // Text has no year. A month far behind us is next year's (January's menu, uploaded in December).
+    const year = now.getFullYear() + (month-1 < now.getMonth()-6 ? 1 : 0);
     const dateObj = new Date(year, month-1, day);
     const key = dateKey(dateObj);
     menu[key] = m[3];
@@ -1619,7 +1621,7 @@ document.getElementById("lunch-file").addEventListener("change", async (e)=>{
       body: JSON.stringify(menu),
     });
     if(!res.ok) throw new Error(`Worker returned ${res.status}`);
-    lunchMenuCache = menu; // optimistic local update, don't wait for a re-fetch
+    lunchMenuCache = { ...lunchMenuCache, ...menu }; // optimistic local update, don't wait for a re-fetch
     statusEl.textContent = `Saved and synced ${count} day(s) — visible on all devices.`;
     lunchSelectedDate = new Date();
     renderLunchCard();
@@ -1642,7 +1644,7 @@ function lunchEmojiFor(text){
     [/turkey/, "🦃"], [/pasta|alfredo|spaghetti/, "🍝"],
     [/sandwich|melt|bagel|toast/, "🥪"], [/soup/, "🍲"],
     [/salad/, "🥗"], [/grilled cheese/, "🧀"], [/pancake|hashbrown|brunch/, "🥞"],
-    [/fish/, "🐟"], [/no menu/, "😴"],
+    [/fish/, "🐟"], [/no menu|no school/, "😴"],
   ];
   for(const [re, emoji] of rules){ if(re.test(t)) return emoji; }
   return "🍽️";
@@ -1655,7 +1657,7 @@ function renderTodayLunch(){
   for(let i = now.getHours() < 14 ? 0 : 1; i <= 4; i++){
     const d = new Date(now); d.setDate(d.getDate()+i);
     const text = menu[dateKey(d)];
-    if(!text || /^no menu/i.test(text)) continue;
+    if(!text || /^no (menu|school)/i.test(text)) continue;
     const day = i===0 ? "Lunch" : i===1 ? "Tomorrow" : d.toLocaleDateString("en-US",{weekday:"long"});
     el.textContent = `${day}: ${text.replace(/,?\s*Choice of .*milk\s*$/i,"")}`;
     return;

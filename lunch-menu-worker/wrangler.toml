@@ -1,9 +1,23 @@
 name = "lunch-menu-sync"
 main = "src/index.js"
-compatibility_date = "2026-08-01"
+compatibility_date = "2026-09-04"
+compatibility_flags = ["nodejs_compat"]
+preview_urls = false
 
-# Create with: wrangler kv namespace create LUNCH_KV
-# then paste the id it prints below.
 [[kv_namespaces]]
 binding = "LUNCH_KV"
 id = "4932f5e2dc304ccd8230d5377e571f4c"
+
+# Reads the menu picture (Workers AI, about 115 of the 10,000 free daily neurons per menu)
+[ai]
+binding = "AI"
+
+# Twice a day, in UTC: early morning and late afternoon Eastern
+[triggers]
+crons = ["23 11,21 * * *"]
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
