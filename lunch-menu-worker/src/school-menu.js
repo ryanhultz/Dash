@@ -84,11 +84,22 @@ export function toMenu(answer, month) {
   return menu;
 }
 
-async function get(url) {
-  // The school site refuses requests with no User-Agent, and Workers send none.
-  const res = await fetch(url, { headers: { "User-Agent": "lunch-menu-sync/2.0" }, signal: AbortSignal.timeout(30000) });
-  if (!res.ok) throw new Error(`${url} returned ${res.status}`);
-  return res;
+/** Fetches a URL, trying again twice if the school site has a hiccup. */
+export async function get(url, wait = 5000) {
+  for (let attempt = 1; ; attempt++) {
+    let error;
+    try {
+      // The school site refuses requests with no User-Agent, and Workers send none.
+      const res = await fetch(url, { headers: { "User-Agent": "lunch-menu-sync/2.0" }, signal: AbortSignal.timeout(30000) });
+      if (res.ok) return res;
+      error = new Error(`${url} returned ${res.status}`);
+      if (res.status < 500) attempt = 3; // refused or missing: trying again won't help
+    } catch (e) {
+      error = e;
+    }
+    if (attempt >= 3) throw error;
+    await new Promise((r) => setTimeout(r, wait));
+  }
 }
 
 export async function listMenus(now) {

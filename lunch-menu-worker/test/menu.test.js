@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { findMenus, jpegFromPdf, toMenu } from "../src/school-menu.js";
+import { findMenus, get, jpegFromPdf, toMenu } from "../src/school-menu.js";
 import { checkForMenus } from "../src/index.js";
 
 const link = (title, date, id) => `<a class="ss-document-link" href="https://files.example/${id}.pdf" aria-label="Download ${title}, PDF file, added ${date}" data-source-id="${id}"><div>${title}</div></a>`;
@@ -40,4 +40,17 @@ test("adds a new month once, keeps this month, retries failures", async () => {
   assert.equal(calls, 1);
   assert.deepEqual(JSON.parse(kv.get("menu")), { "2026-12-23": "Popcorn Chicken", "2027-01-04": "Pizza" });
   await assert.rejects(checkForMenus(env, now, { list: async () => [], read }), /No elementary menu/);
+});
+
+test("tries again after a server error, but not after a refusal", async (t) => {
+  let replies;
+  let calls = 0;
+  t.mock.method(globalThis, "fetch", async () => { calls++; return new Response("", { status: replies.shift() }); });
+  replies = [520, 200];
+  assert.equal((await get("https://x.example", 0)).status, 200);
+  replies = [520, 520, 520, 200];
+  await assert.rejects(get("https://x.example", 0), /520/);
+  calls = 0; replies = [403, 200];
+  await assert.rejects(get("https://x.example", 0), /403/);
+  assert.equal(calls, 1);
 });
