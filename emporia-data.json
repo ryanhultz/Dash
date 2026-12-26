@@ -1,20 +1,20 @@
 {
-  "updated_utc": "2026-12-26T03:01:23.242108Z",
+  "updated_utc": "2026-12-26T09:32:39.885978Z",
   "channels": [
     {
       "device_gid": 154036,
       "channel_num": "1,2,3",
       "name": "Main",
-      "usage_kwh_last_min": 0.04485125357507776,
-      "usage_kwh_today": 72.85705179340468,
-      "usage_kwh_month": 1302.3168731714636
+      "usage_kwh_last_min": 0.03153791457564742,
+      "usage_kwh_today": 7.463777412646936,
+      "usage_kwh_month": 1313.7624281857306
     },
     {
       "device_gid": 154036,
       "channel_num": "1",
       "name": "Stove",
       "usage_kwh_last_min": 0.0,
-      "usage_kwh_today": 1.6527783096313478,
+      "usage_kwh_today": 0.0,
       "usage_kwh_month": 26.596467627829707
     },
     {
@@ -29,40 +29,40 @@
       "device_gid": 154036,
       "channel_num": "3",
       "name": "Pool/Hot Tub",
-      "usage_kwh_last_min": 6.446599412847447e-06,
-      "usage_kwh_today": 0.012437447259676082,
-      "usage_kwh_month": 0.69207362976985
+      "usage_kwh_last_min": 9.790024254057143e-06,
+      "usage_kwh_today": 0.0028397460834085203,
+      "usage_kwh_month": 0.6960801136685426
     },
     {
       "device_gid": 154036,
       "channel_num": "4",
       "name": "4",
-      "usage_kwh_last_min": 2.9339489563747687e-05,
-      "usage_kwh_today": 0.5950941105037568,
-      "usage_kwh_month": 17.049803664287705
+      "usage_kwh_last_min": 1.878608414861891e-05,
+      "usage_kwh_today": 0.12806367678997252,
+      "usage_kwh_month": 17.21940595220868
     },
     {
       "device_gid": 154036,
       "channel_num": "5",
       "name": "Water Heater",
-      "usage_kwh_last_min": 0.0056695408507453065,
-      "usage_kwh_today": 3.524302787986331,
-      "usage_kwh_month": 148.56999218217496
+      "usage_kwh_last_min": 0.0,
+      "usage_kwh_today": 0.0,
+      "usage_kwh_month": 149.1525697973926
     },
     {
       "device_gid": 154036,
       "channel_num": "6",
       "name": "Hallway/Microwave Coffee Maker ",
-      "usage_kwh_last_min": 0.00018299203020996518,
-      "usage_kwh_today": 1.127690876130533,
-      "usage_kwh_month": 26.224212620111143
+      "usage_kwh_last_min": 0.0011526097951818396,
+      "usage_kwh_today": 0.09797109538538867,
+      "usage_kwh_month": 26.36313375675873
     },
     {
       "device_gid": 154036,
       "channel_num": "7",
       "name": "7",
       "usage_kwh_last_min": 0.0,
-      "usage_kwh_today": 0.9655120098972321,
+      "usage_kwh_today": 0.0,
       "usage_kwh_month": 10.516550271193717
     },
     {
@@ -70,48 +70,48 @@
       "channel_num": "8",
       "name": "Well Pump",
       "usage_kwh_last_min": 0.0,
-      "usage_kwh_today": 0.75484850859992,
-      "usage_kwh_month": 20.425210094860894
+      "usage_kwh_today": 0.0937844042078654,
+      "usage_kwh_month": 20.58155299730298
     },
     {
       "device_gid": 154036,
       "channel_num": "9",
       "name": "living Room Heat Pump",
-      "usage_kwh_last_min": 0.013734414241366916,
-      "usage_kwh_today": 17.85542184545486,
-      "usage_kwh_month": 303.004593388408
+      "usage_kwh_last_min": 0.012343940946225769,
+      "usage_kwh_today": 3.5415809435231997,
+      "usage_kwh_month": 308.12966286214925
     },
     {
       "device_gid": 154036,
       "channel_num": "10",
       "name": "10",
       "usage_kwh_last_min": 0.0,
-      "usage_kwh_today": 0.31074026470078364,
-      "usage_kwh_month": 5.441682755131192
+      "usage_kwh_today": 0.0,
+      "usage_kwh_month": 5.441685382441415
     },
     {
       "device_gid": 154036,
       "channel_num": "11",
       "name": "Master Bed Room Heat Pump",
-      "usage_kwh_last_min": 0.0050693522884227606,
-      "usage_kwh_today": 5.4334075195272336,
-      "usage_kwh_month": 68.23612326360094
+      "usage_kwh_last_min": 0.00037717476018269856,
+      "usage_kwh_today": 0.5551518526732809,
+      "usage_kwh_month": 68.99825724470749
     },
     {
       "device_gid": 154036,
       "channel_num": "12",
       "name": "12",
-      "usage_kwh_last_min": 0.0009978021748684072,
-      "usage_kwh_today": 2.028485000868944,
-      "usage_kwh_month": 41.66541404394348
+      "usage_kwh_last_min": 0.0010267178225340668,
+      "usage_kwh_today": 0.26890224697367643,
+      "usage_kwh_month": 42.122753838971846
     },
     {
       "device_gid": 154036,
       "channel_num": "13",
       "name": "Kitchen ",
-      "usage_kwh_last_min": 0.0005811563981374104,
-      "usage_kwh_today": 0.9910205334587094,
-      "usage_kwh_month": 39.22136475017282
+      "usage_kwh_last_min": 0.0005811856813784,
+      "usage_kwh_today": 0.15746562937840355,
+      "usage_kwh_month": 39.44901621339532
     },
     {
       "device_gid": 154036,
@@ -125,41 +125,41 @@
       "device_gid": 154036,
       "channel_num": "15",
       "name": "15",
-      "usage_kwh_last_min": 0.0009709522156538786,
-      "usage_kwh_today": 1.7190691718645454,
-      "usage_kwh_month": 36.320996753206956
+      "usage_kwh_last_min": 0.0005306930552235356,
+      "usage_kwh_today": 0.14536010521232698,
+      "usage_kwh_month": 36.5550893218503
     },
     {
       "device_gid": 154036,
       "channel_num": "16",
       "name": "Emma's Bed Room Heat Pump",
-      "usage_kwh_last_min": 0.005890691335607457,
-      "usage_kwh_today": 4.300410140272949,
-      "usage_kwh_month": 81.96257194195152
+      "usage_kwh_last_min": 0.005787576119316948,
+      "usage_kwh_today": 1.5945475822865238,
+      "usage_kwh_month": 84.26835559531251
     },
     {
       "device_gid": 154036,
       "channel_num": "TotalUsage",
       "name": "TotalUsage",
-      "usage_kwh_last_min": 0.04485125357507776,
-      "usage_kwh_today": 72.85705179340468,
-      "usage_kwh_month": 1302.3168731714636
+      "usage_kwh_last_min": 0.03153791457564742,
+      "usage_kwh_today": 7.463777412646936,
+      "usage_kwh_month": 1313.7624281857306
     },
     {
       "device_gid": 154036,
       "channel_num": "Balance",
       "name": "Balance",
-      "usage_kwh_last_min": 0.01171856595108906,
-      "usage_kwh_today": 3.5919797028270724,
-      "usage_kwh_month": 100.50535905724246
+      "usage_kwh_last_min": 0.009709440287201485,
+      "usage_kwh_today": 0.8781101301328893,
+      "usage_kwh_month": 101.77574129751038
     }
   ],
   "charger": {
     "device_gid": 319712,
-    "charger_on": false,
+    "charger_on": true,
     "charging_rate_amps": 48,
     "max_charging_rate_amps": 48,
-    "status": "CONNECTED_OFF",
+    "status": "CONNECTED_ON",
     "message": ""
   }
 }
